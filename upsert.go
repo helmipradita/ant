@@ -1509,7 +1509,7 @@ func (t *Table[T]) Truncate(ctx context.Context) error {
 		name = t.state.dialect.Quote(model.Table.Schema) + "." + name
 	}
 
-	_, err = t.state.exec.ExecContext(ctx, "TRUNCATE TABLE "+name)
+	_, err = t.state.exec.ExecContext(ctx, dialect.SyntaxOf(t.state.dialect).TruncateCommand()+name)
 
 	return err
 }
