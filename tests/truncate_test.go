@@ -46,6 +46,7 @@ func TestTruncateWithReferencingTable(t *testing.T) {
 		err := app.Users.Truncate(ctx)
 		users, countErr := app.Users.Count(ctx)
 		require.NoError(t, countErr)
+
 		posts, postCountErr := app.Posts.Count(ctx)
 		require.NoError(t, postCountErr)
 
@@ -53,6 +54,7 @@ func TestTruncateWithReferencingTable(t *testing.T) {
 			require.NoError(t, err)
 			require.Zero(t, users)
 			require.Zero(t, posts)
+
 			return
 		}
 
